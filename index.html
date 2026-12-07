@@ -3479,75 +3479,174 @@
         { hNorm: 0.835, count: 4,  scale: 0.88 }
       ];
 
+      // Lettering derived from ZCOOL KuaiLe. See MOCHI-LETTERING-LICENSE.txt.
       const THANKS_GLYPHS = [
         {
-          // 谢: 讠 / 身 / 寸. Shared vertices mark the joins between strokes.
-          strokes: [
-            [[1, 0.8], [2.1, 2]], [[0.2, 3.4], [1.9, 3.4], [1.9, 8.9], [2.85, 7.7]],
-            [[5, 0.6], [4.35, 2], [3.65, 2], [3.65, 6.4]],
-            [[4.35, 2], [6.05, 2], [6.05, 9.05], [5.05, 8.9]],
-            [[3.65, 3.6], [6.05, 3.6]], [[3.65, 5], [6.05, 5]],
-            [[3.12, 6.4], [6.35, 6.4]], [[6.45, 5.9], [4.77, 7.9], [3.1, 9.05]],
-            [[7.05, 3.2], [10.2, 3.2]], [[9.15, 0.85], [9.15, 9.15], [8.15, 9.05]],
-            [[7.35, 4.8], [8.1, 6.25]]
-          ],
-          frogs: [
-            [1.55, 1.35], [0.45, 3.4], [1.9, 4.6], [1.9, 8.6],
-            [4.8, 1.1], [3.65, 2.5], [6.05, 2], [4.85, 3.6], [4.85, 5],
-            [3.35, 6.4], [6.05, 6.4], [4.2, 8.3], [5.9, 8.95],
-            [7.25, 3.2], [9.15, 1], [9.65, 3.2], [7.7, 5.46], [9.05, 8.95]
+          path: 'M444 -56 428 36 506 50V187L461 182L346 -72L261 -35L353 169L240 156L229 250L283 256L266 634L313 684L366 685L430 791L511 744L477 687L553 688L600 641V10L561 -36ZM888 478 848 481 856 20 823 -26 686 -65 659 24 761 54 754 489 616 501 625 595 752 583 749 788 843 790 846 575 895 571ZM170 590 41 704 103 775 233 661ZM363 590 365 546 506 553V593ZM144 -46 71 0 134 428 25 466 56 555 203 504 233 453 180 91 223 120 275 41ZM371 403 506 415V459L369 452ZM656 156 616 375 709 393 749 174ZM377 267 506 283V320L375 308Z',
+          bounds: [25, -72, 895, 791],
+          slots: [
+            [0.883, 0.061], [0.094, 0.094], [0.483, 0.106], [0.372, 0.183], [0.883, 0.183], [0.594, 0.194],
+            [0.739, 0.283], [0.828, 0.294], [0.339, 0.306], [0.928, 0.306], [0.561, 0.328], [0.072, 0.339],
+            [0.45, 0.339], [0.883, 0.372], [0.339, 0.394], [0.172, 0.406], [0.606, 0.439], [0.894, 0.461],
+            [0.339, 0.483], [0.417, 0.494], [0.506, 0.494], [0.161, 0.517], [0.739, 0.517], [0.35, 0.572],
+            [0.606, 0.583], [0.894, 0.594], [0.494, 0.65], [0.339, 0.672], [0.606, 0.672], [0.761, 0.672],
+            [0.139, 0.683], [0.428, 0.717], [0.894, 0.739], [0.606, 0.761], [0.128, 0.772], [0.394, 0.817],
+            [0.117, 0.861], [0.606, 0.861], [0.883, 0.894], [0.517, 0.917], [0.306, 0.939], [0.783, 0.939],
           ]
         },
         {
-          // 欣: 斤 / 欠.
-          strokes: [
-            [[4.55, 0.85], [3.4, 1.45], [1.6, 1.9], [1.6, 5.5], [1.25, 7.5], [0.3, 9.1]],
-            [[1.6, 4.05], [5.1, 4.05]], [[3.6, 4.05], [3.6, 9.1]],
-            [[7.35, 0.75], [6.8, 2.65], [5.85, 4.05]],
-            [[6.8, 2.65], [10.1, 2.65], [9.45, 4.55]],
-            [[7.8, 4.05], [7.55, 6.15], [6.6, 7.8], [5, 9.1]],
-            [[7.55, 6.15], [8.7, 7.9], [10.25, 9.15]]
-          ],
-          frogs: [
-            [4.35, 0.96], [1.6, 1.9], [1.6, 4.05], [1.42, 6.6], [0.52, 8.73],
-            [3.6, 4.05], [3.6, 8.1], [7.28, 1], [6.58, 2.97], [9.85, 2.65],
-            [7.65, 5.35], [6.5, 7.88], [5.02, 9.08], [9.56, 8.59]
+          path: 'M739 469 769 580 457 515 405 580 495 778 580 739 529 626 825 688 880 629 830 444ZM334 414 357 -26 264 -31 240 421 135 428V-51H41V668L81 714L399 766L415 674L135 628V523L429 501L421 408ZM382 39 599 509 684 469 602 291 610 298 847 1 774 -57 562 206 467 0Z',
+          bounds: [41, -57, 880, 778],
+          slots: [
+            [0.561, 0.083], [0.306, 0.094], [0.183, 0.106], [0.061, 0.15], [0.828, 0.194], [0.717, 0.206],
+            [0.628, 0.228], [0.539, 0.239], [0.917, 0.261], [0.05, 0.272], [0.872, 0.339], [0.139, 0.361],
+            [0.239, 0.372], [0.339, 0.372], [0.694, 0.394], [0.05, 0.428], [0.294, 0.506], [0.628, 0.528],
+            [0.05, 0.539], [0.05, 0.628], [0.306, 0.639], [0.661, 0.65], [0.561, 0.683], [0.05, 0.728],
+            [0.728, 0.728], [0.306, 0.783], [0.794, 0.817], [0.05, 0.828], [0.483, 0.85], [0.861, 0.906],
+            [0.317, 0.917], [0.05, 0.928],
           ]
-        }
+        },
       ];
-      const thanksPhrase = [THANKS_GLYPHS[0], THANKS_GLYPHS[0], THANKS_GLYPHS[1], THANKS_GLYPHS[1]];
-      const thanksStrokeGeometry = new THREE.BufferGeometry();
-      const thanksStrokeMaterial = new THREE.LineBasicMaterial({
-        color: 0xffd894, transparent: true, opacity: 0, depthWrite: false
+      const thanksPhrase = [0, 0, 1, 1];
+      const thanksSize = 3.02;
+
+      function makeThanksLetterTexture({ path, bounds: [left, bottom, right, top] }) {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        const glyph = new Path2D(path);
+        const shape = new Path2D();
+        const sx = 472 / (right - left);
+        const sy = 472 / (top - bottom);
+        shape.addPath(glyph, new DOMMatrix([sx, 0, 0, -sy, 20 - left * sx, 20 + top * sy]));
+        const glaze = ctx.createLinearGradient(0, 30, 0, 482);
+        glaze.addColorStop(0, '#f0d6a8');
+        glaze.addColorStop(0.48, '#c79b62');
+        glaze.addColorStop(1, '#927044');
+        ctx.shadowColor = 'rgba(233, 182, 105, 0.52)';
+        ctx.shadowBlur = 17;
+        ctx.fillStyle = glaze;
+        ctx.fill(shape);
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.encoding = THREE.sRGBEncoding;
+        return texture;
+      }
+
+      const thanksStage = new THREE.Group();
+      thanksStage.visible = false;
+      scene.add(thanksStage);
+      const thanksLetterTextures = THANKS_GLYPHS.map(makeThanksLetterTexture);
+      const thanksLetterGeometry = new THREE.PlaneGeometry(thanksSize * 512 / 472, thanksSize * 512 / 472);
+      const thanksLetters = thanksPhrase.map((glyph) => {
+        const material = new THREE.MeshBasicMaterial({
+          map: thanksLetterTextures[glyph], transparent: true, opacity: 0, depthWrite: false, toneMapped: false
+        });
+        const mesh = new THREE.Mesh(thanksLetterGeometry, material);
+        mesh.renderOrder = 1;
+        thanksStage.add(mesh);
+        return mesh;
       });
-      const thanksStrokes = new THREE.LineSegments(thanksStrokeGeometry, thanksStrokeMaterial);
-      thanksStrokes.visible = false;
-      scene.add(thanksStrokes);
-      const thanksSlots = [];
-      const thanksTarget = new THREE.Vector3();
+
+      const thanksCrowdGeometry = new THREE.PlaneGeometry(0.76, 0.78);
+      const thanksCrowdMaterial = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: true,
+        uniforms: {
+          uAtlas: { value: mochiAtlasTex },
+          uReveal: { value: 0 },
+          uTime: { value: 0 }
+        },
+        vertexShader: `
+          uniform float uReveal;
+          uniform float uTime;
+          attribute vec2 aRhythm;
+          varying vec2 vUv;
+          varying float vReveal;
+          varying float vLight;
+          void main() {
+            vUv = uv;
+            vReveal = smoothstep(aRhythm.x, aRhythm.x + 0.36, uReveal);
+            float phase = uTime * 1.55 + aRhythm.y * 2.8;
+            vec4 point = instanceMatrix * vec4(position * (0.65 + 0.35 * vReveal), 1.0);
+            point.y += sin(phase) * 0.018;
+            vLight = 0.88 + 0.12 * aRhythm.y;
+            gl_Position = projectionMatrix * modelViewMatrix * point;
+          }
+        `,
+        fragmentShader: `
+          uniform sampler2D uAtlas;
+          varying vec2 vUv;
+          varying float vReveal;
+          varying float vLight;
+          void main() {
+            vec2 atlasUv = (vec2(2.0) + clamp(vec2(vUv.x, 1.0 - vUv.y), 0.004, 0.996)) / 3.0;
+            vec4 mochi = texture2D(uAtlas, atlasUv);
+            if (mochi.a * vReveal < 0.12) discard;
+            gl_FragColor = vec4(mochi.rgb * vLight, mochi.a * vReveal);
+          }
+        `
+      });
+      const thanksCapacity = thanksPhrase.reduce((count, index) => count + THANKS_GLYPHS[index].slots.length, 0);
+      const thanksCrowd = new THREE.InstancedMesh(thanksCrowdGeometry, thanksCrowdMaterial, thanksCapacity);
+      const thanksRhythm = new THREE.InstancedBufferAttribute(new Float32Array(thanksCapacity * 2), 2);
+      thanksCrowdGeometry.setAttribute('aRhythm', thanksRhythm);
+      thanksCrowd.frustumCulled = false;
+      thanksCrowd.renderOrder = 2;
+      thanksStage.add(thanksCrowd);
+
       let thanksColumns = 0;
+      let thanksOriginalCount = -1;
+      const thanksOriginalSlots = [];
+      const thanksTarget = new THREE.Vector3();
+      const thanksPose = new THREE.Object3D();
 
-      function updateThanksLayout(columns) {
-        if (columns === thanksColumns) return;
+      function updateThanksLayout(columns, originalCount) {
         thanksColumns = columns;
-        thanksSlots.length = 0;
+        thanksOriginalCount = originalCount;
+        thanksOriginalSlots.length = 0;
+        const slots = [];
         const rows = thanksPhrase.length / columns;
-        const positions = [];
 
-        thanksPhrase.forEach(({ strokes, frogs }, index) => {
-          const x = (index % columns - (columns - 1) * 0.5) * 3.58;
-          const y = 4.25 + ((rows - 1) * 0.5 - Math.floor(index / columns)) * 3.25;
-          const point = ([u, v]) => [x + (u - 5.2) * 0.29, y + (5 - v) * 0.29];
-
-          frogs.forEach((frog) => thanksSlots.push(point(frog)));
-          strokes.forEach((stroke) => {
-            for (let i = 1; i < stroke.length; i++) {
-              positions.push(...point(stroke[i - 1]), -0.08, ...point(stroke[i]), -0.08);
-            }
+        thanksPhrase.forEach((glyphIndex, index) => {
+          const column = index % columns;
+          const x = (column - (columns - 1) * 0.5) * 3.43 + (columns === 4 ? (column < 2 ? -0.12 : 0.12) : 0);
+          const y = 4.7 + ((rows - 1) * 0.5 - Math.floor(index / columns)) * 3.50;
+          thanksLetters[index].position.set(x, y, -0.52);
+          THANKS_GLYPHS[glyphIndex].slots.forEach(([u, v], i) => {
+            const rhythm = 0.5 + 0.5 * Math.sin((i + index * 13) * 2.39996);
+            const phase = (i % 5) * 0.8 + index * 0.4;
+            slots.push({
+              x: x + (u - 0.5) * thanksSize,
+              y: y + (0.5 - v) * thanksSize,
+              z: -0.28 + rhythm * 0.52,
+              scale: 0.35 + rhythm * 0.25,
+              tilt: Math.sin(phase) * 0.14,
+              rhythm
+            });
           });
         });
-        thanksStrokeGeometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-        thanksStrokeGeometry.computeBoundingSphere();
+
+        const reserved = new Set();
+        for (let i = 0; i < originalCount; i++) {
+          const slot = Math.floor((i + 0.5) * slots.length / originalCount);
+          thanksOriginalSlots.push(slots[slot]);
+          reserved.add(slot);
+        }
+
+        let instance = 0;
+        slots.forEach(({ x, y, z, scale, tilt, rhythm }, i) => {
+          if (reserved.has(i)) return;
+          thanksPose.position.set(x, y, z);
+          thanksPose.rotation.set(0, 0, tilt);
+          thanksPose.scale.setScalar(scale);
+          thanksPose.updateMatrix();
+          thanksCrowd.setMatrixAt(instance, thanksPose.matrix);
+          thanksRhythm.setXY(instance, 0.12 + rhythm * 0.39, rhythm);
+          instance++;
+        });
+        thanksCrowd.count = instance;
+        thanksCrowd.instanceMatrix.needsUpdate = true;
+        thanksRhythm.needsUpdate = true;
       }
 
       function computeModeSlots(idx, totalEst, hangSlot) {
@@ -5552,9 +5651,16 @@
 
         const thanksBlend = clamp(state.thanksBlend, 0, 1);
         const showThanks = thanksBlend > 0.005;
-        if (showThanks) updateThanksLayout(camera.aspect < 1.25 ? 2 : 4);
-        thanksStrokes.visible = showThanks;
-        thanksStrokeMaterial.opacity = 0.74 * smoothstep(0.35, 1, thanksBlend);
+        const thanksLayout = camera.aspect < 1.25 ? 2 : 4;
+        if (showThanks && (thanksLayout !== thanksColumns || thanksOriginalCount !== mochiItems.length)) {
+          updateThanksLayout(thanksLayout, mochiItems.length);
+        }
+        thanksStage.visible = showThanks;
+        const thanksReveal = smoothstep(0.26, 1, thanksBlend);
+        thanksLetters.forEach((letter) => { letter.material.opacity = 0.43 * thanksReveal; });
+        thanksCrowdMaterial.uniforms.uReveal.value = thanksReveal;
+        thanksCrowdMaterial.uniforms.uTime.value = elapsed;
+        snowMat.opacity = lerp(0.75, 0.23, thanksBlend);
         treeFoliage.visible = thanksBlend < 0.5;
         mirrorGroup.visible = thanksBlend < 0.5;
         starGroup.visible = thanksBlend < 0.5;
@@ -5786,7 +5892,7 @@
         const lens = CAMERA_LENSES[state.lensIdx] || CAMERA_LENSES[0];
         const portraitBoost = camera.aspect < 0.85 ? 2.4 : 0.0;
 
-        const thanksDist = Math.max(13, (thanksColumns === 2 ? 11 : 22.5) / camera.aspect);
+        const thanksDist = Math.max(thanksLayout === 2 ? 12.6 : 12.1, (thanksLayout === 2 ? 12.8 : 24) / camera.aspect);
         [state.camDistCur, state.camDistVel] = stepSpring(state.camDistCur, state.camDistVel, lerp(lens.dist + portraitBoost, thanksDist, thanksBlend), 68, 7.6, dt);
         [state.camYCur, state.camYVel]       = stepSpring(state.camYCur, state.camYVel, lerp(lens.camY + state.pitchOffset * 2.3, 4.25, thanksBlend), 62, 7.2, dt);
         [state.lookYCur, state.lookYVel]     = stepSpring(state.lookYCur, state.lookYVel, lerp(lens.lookY, 4.25, thanksBlend), 58, 7.4, dt);
@@ -5842,10 +5948,9 @@
           if (state.nebulaBlend > 0.005) targetPos.lerp(m.nebulaSlot, state.nebulaBlend);
           if (state.vortexBlend > 0.005) targetPos.lerp(m.vortexSlot, state.vortexBlend);
           if (showThanks) {
-            const [x, y] = thanksSlots[i % thanksSlots.length];
+            const { x, y, z, scale } = thanksOriginalSlots[i];
             // Counter-rotate the lettering so it stays readable while the world orbits.
-            const z = Math.floor(i / thanksSlots.length) * -0.65;
-            thanksTarget.set(x * cosYaw - z * sinYaw, y + 0.23, x * sinYaw + z * cosYaw);
+            thanksTarget.set(x * cosYaw - z * sinYaw, y + scale * 0.36, x * sinYaw + z * cosYaw);
             targetPos.lerp(thanksTarget, thanksBlend);
           }
 
@@ -5894,9 +5999,10 @@
           m.angZ = clamp(m.angZ + m.velZ * dt, -0.68, 0.68);
           m.spinAngle = lerp(m.spinAngle, m.spinTarget, Math.min(1, dt * 6.5));
 
-          const thanksScale = i < thanksSlots.length ? 0.64 : 0.45;
+          const thanksScale = showThanks ? thanksOriginalSlots[i].scale : m.baseScale;
           m.curScale = lerp(m.curScale, lerp(m.baseScale, thanksScale, thanksBlend), Math.min(1, dt * 6));
           m.rig.root.scale.setScalar(m.curScale);
+          m.rig.aura.material.opacity = lerp(0.28, 0.10, thanksBlend);
 
           const hideThread = thanksBlend > 0.4 || state.scatterBlend > 0.4 || state.nailongPose === 'stack' || (inPartySeat && state.gatherBlend > 0.4);
           m.rig.clasp.visible = !hideThread;
@@ -5912,7 +6018,8 @@
           const worldBillboardYaw = Math.atan2(vx, vz);
           const idleRoll = Math.sin(elapsed * (1.3 + state.wiggleTempo) + m.wavePhase) * 0.045;
           const organicRoll = (state.nailongPose === 'hang' && nonTree < 0.3) ? Math.sin(i * 2.1) * 0.05 : 0;
-          m.rig.billboard.rotation.set(0, worldBillboardYaw - state.yaw, m.angZ + idleRoll + organicRoll);
+          const thanksTilt = showThanks ? thanksOriginalSlots[i].tilt * thanksBlend : 0;
+          m.rig.billboard.rotation.set(0, worldBillboardYaw - state.yaw, m.angZ + idleRoll + organicRoll + thanksTilt);
 
           const localOutYaw = Math.atan2(m.curPos.x, m.curPos.z) + (inPartySeat && state.gatherBlend > 0.5 ? Math.PI : 0);
           const restYaw = localOutYaw + state.yaw;
@@ -6008,7 +6115,7 @@
           cursorTrail[i].age += dt;
           if (cursorTrail[i].age > 0.36) cursorTrail.splice(i, 1);
         }
-        if (cursorTrail.length > 2) {
+        if (cursorTrail.length > 2 && thanksBlend < 0.5) {
           for (let i = 1; i < cursorTrail.length; i++) {
             const p0 = cursorTrail[i - 1];
             const p1 = cursorTrail[i];
