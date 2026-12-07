@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>MochiTree — Spatial Soft-Body Installation</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="./three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js"></script>
   <style>
@@ -1068,6 +1068,12 @@
       transform: scale(0.84, 1.12);
     }
 
+    .spatial-mode-btn[data-mode="thanks"] {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
     .spatial-mode-btn.active {
       background: var(--gold-grad);
       color: #171410;
@@ -1874,6 +1880,7 @@
       <button type="button" class="spatial-mode-btn active" data-mode="tree" aria-label="Tree">
         <svg viewBox="0 0 24 24"><polygon points="12 2.5 5.5 12.5 9.2 12.5 6 19.5 18 19.5 14.8 12.5 18.5 12.5 12 2.5"/><line x1="12" y1="19.5" x2="12" y2="22"/></svg>
       </button>
+      <button type="button" class="spatial-mode-btn" data-mode="thanks" aria-label="谢谢欣欣" data-tip="谢谢欣欣"><span aria-hidden="true">谢</span></button>
       <button type="button" class="spatial-mode-btn" data-mode="heart" aria-label="Heart">
         <svg viewBox="0 0 24 24"><path d="M12 20.5s-7-4.4-8.8-9.2A5.1 5.1 0 0 1 12 6a5.1 5.1 0 0 1 8.8 5.3c-1.8 4.8-8.8 9.2-8.8 9.2z"/></svg>
       </button>
@@ -2421,6 +2428,8 @@
 
         heartBlend: 0,
         heartVel: 0,
+        thanksBlend: 0,
+        thanksVel: 0,
         scatterBlend: 0,
         scatterVel: 0,
         nebulaBlend: 0,
@@ -3060,7 +3069,8 @@
         return new THREE.Points(geo, mat);
       }
 
-      treeGroup.add(buildFoliageSystem(false));
+      const treeFoliage = buildFoliageSystem();
+      treeGroup.add(treeFoliage);
       mirrorGroup.add(buildFoliageSystem(true));
 
       // 156 Sculpted 3D Haute-Couture Jewel, Murano Glass & Pearl Ornaments
@@ -3468,6 +3478,77 @@
         { hNorm: 0.720, count: 5,  scale: 0.94 },
         { hNorm: 0.835, count: 4,  scale: 0.88 }
       ];
+
+      const THANKS_GLYPHS = [
+        {
+          // 谢: 讠 / 身 / 寸. Shared vertices mark the joins between strokes.
+          strokes: [
+            [[1, 0.8], [2.1, 2]], [[0.2, 3.4], [1.9, 3.4], [1.9, 8.9], [2.85, 7.7]],
+            [[5, 0.6], [4.35, 2], [3.65, 2], [3.65, 6.4]],
+            [[4.35, 2], [6.05, 2], [6.05, 9.05], [5.05, 8.9]],
+            [[3.65, 3.6], [6.05, 3.6]], [[3.65, 5], [6.05, 5]],
+            [[3.12, 6.4], [6.35, 6.4]], [[6.45, 5.9], [4.77, 7.9], [3.1, 9.05]],
+            [[7.05, 3.2], [10.2, 3.2]], [[9.15, 0.85], [9.15, 9.15], [8.15, 9.05]],
+            [[7.35, 4.8], [8.1, 6.25]]
+          ],
+          frogs: [
+            [1.55, 1.35], [0.45, 3.4], [1.9, 4.6], [1.9, 8.6],
+            [4.8, 1.1], [3.65, 2.5], [6.05, 2], [4.85, 3.6], [4.85, 5],
+            [3.35, 6.4], [6.05, 6.4], [4.2, 8.3], [5.9, 8.95],
+            [7.25, 3.2], [9.15, 1], [9.65, 3.2], [7.7, 5.46], [9.05, 8.95]
+          ]
+        },
+        {
+          // 欣: 斤 / 欠.
+          strokes: [
+            [[4.55, 0.85], [3.4, 1.45], [1.6, 1.9], [1.6, 5.5], [1.25, 7.5], [0.3, 9.1]],
+            [[1.6, 4.05], [5.1, 4.05]], [[3.6, 4.05], [3.6, 9.1]],
+            [[7.35, 0.75], [6.8, 2.65], [5.85, 4.05]],
+            [[6.8, 2.65], [10.1, 2.65], [9.45, 4.55]],
+            [[7.8, 4.05], [7.55, 6.15], [6.6, 7.8], [5, 9.1]],
+            [[7.55, 6.15], [8.7, 7.9], [10.25, 9.15]]
+          ],
+          frogs: [
+            [4.35, 0.96], [1.6, 1.9], [1.6, 4.05], [1.42, 6.6], [0.52, 8.73],
+            [3.6, 4.05], [3.6, 8.1], [7.28, 1], [6.58, 2.97], [9.85, 2.65],
+            [7.65, 5.35], [6.5, 7.88], [5.02, 9.08], [9.56, 8.59]
+          ]
+        }
+      ];
+      const thanksPhrase = [THANKS_GLYPHS[0], THANKS_GLYPHS[0], THANKS_GLYPHS[1], THANKS_GLYPHS[1]];
+      const thanksStrokeGeometry = new THREE.BufferGeometry();
+      const thanksStrokeMaterial = new THREE.LineBasicMaterial({
+        color: 0xffd894, transparent: true, opacity: 0, depthWrite: false
+      });
+      const thanksStrokes = new THREE.LineSegments(thanksStrokeGeometry, thanksStrokeMaterial);
+      thanksStrokes.visible = false;
+      scene.add(thanksStrokes);
+      const thanksSlots = [];
+      const thanksTarget = new THREE.Vector3();
+      let thanksColumns = 0;
+
+      function updateThanksLayout(columns) {
+        if (columns === thanksColumns) return;
+        thanksColumns = columns;
+        thanksSlots.length = 0;
+        const rows = thanksPhrase.length / columns;
+        const positions = [];
+
+        thanksPhrase.forEach(({ strokes, frogs }, index) => {
+          const x = (index % columns - (columns - 1) * 0.5) * 3.58;
+          const y = 4.25 + ((rows - 1) * 0.5 - Math.floor(index / columns)) * 3.25;
+          const point = ([u, v]) => [x + (u - 5.2) * 0.29, y + (5 - v) * 0.29];
+
+          frogs.forEach((frog) => thanksSlots.push(point(frog)));
+          strokes.forEach((stroke) => {
+            for (let i = 1; i < stroke.length; i++) {
+              positions.push(...point(stroke[i - 1]), -0.08, ...point(stroke[i]), -0.08);
+            }
+          });
+        });
+        thanksStrokeGeometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        thanksStrokeGeometry.computeBoundingSphere();
+      }
 
       function computeModeSlots(idx, totalEst, hangSlot) {
         const t = ((idx % totalEst) / totalEst) * Math.PI * 2;
@@ -5242,7 +5323,7 @@
             updateNDC(e.clientX, e.clientY);
             raycaster.setFromCamera(pointerNDC, camera);
 
-            if (raycaster.intersectObject(starHitMesh, false).length > 0) {
+            if (starGroup.visible && raycaster.intersectObject(starHitMesh, false).length > 0) {
               triggerMochiDominoWave();
               const wp = new THREE.Vector3();
               starGroup.getWorldPosition(wp);
@@ -5250,7 +5331,7 @@
               return;
             }
 
-            const cardHits = raycaster.intersectObjects(greetingCardHits, false);
+            const cardHits = state.spatialMode === 'thanks' ? [] : raycaster.intersectObjects(greetingCardHits, false);
             if (cardHits.length > 0) {
               openCardViewer(cardHits[0].object.userData.greetingCardIdx);
               return;
@@ -5274,7 +5355,7 @@
               }
             }
 
-            const pHits = raycaster.intersectObjects(photoHitMeshes, false);
+            const pHits = state.spatialMode === 'thanks' ? [] : raycaster.intersectObjects(photoHitMeshes, false);
             if (pHits.length > 0) {
               const pc = pHits[0].object.userData.photoCard;
               state.focusedPhotoCard = state.focusedPhotoCard === pc ? null : pc;
@@ -5312,7 +5393,7 @@
       window.addEventListener('keydown', (e) => {
         const tag = (e.target && e.target.tagName) || '';
         if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-        if (e.code === 'Space') {
+        if (e.code === 'Space' && tag !== 'BUTTON') {
           e.preventDefault();
           runAnimatedLeverDispense();
         } else if (e.key === '1') setSpatialMode('tree');
@@ -5454,6 +5535,7 @@
         const modeStiff = 52 + state.wiggleTempo * 32;
         const modeDamp = 7.4 - state.bounciness * 2.6;
         [state.heartBlend, state.heartVel]     = stepSpring(state.heartBlend,   state.heartVel,   state.spatialMode === 'heart'   ? 1 : 0, modeStiff, modeDamp, dt);
+        [state.thanksBlend, state.thanksVel] = stepSpring(state.thanksBlend, state.thanksVel, state.spatialMode === 'thanks' ? 1 : 0, modeStiff, modeDamp, dt);
         [state.scatterBlend, state.scatterVel] = stepSpring(state.scatterBlend, state.scatterVel, state.spatialMode === 'scatter' ? 1 : 0, modeStiff, modeDamp, dt);
         [state.nebulaBlend, state.nebulaVel]   = stepSpring(state.nebulaBlend,  state.nebulaVel,  state.spatialMode === 'nebula'  ? 1 : 0, modeStiff, modeDamp, dt);
         [state.vortexBlend, state.vortexVel]   = stepSpring(state.vortexBlend,  state.vortexVel,  state.spatialMode === 'vortex'  ? 1 : 0, modeStiff, modeDamp, dt);
@@ -5468,7 +5550,16 @@
         foliageUniforms.uNebula.value  = state.nebulaBlend;
         foliageUniforms.uVortex.value  = state.vortexBlend;
 
-        const nonTree = clamp(state.heartBlend + state.scatterBlend + state.nebulaBlend + state.vortexBlend, 0, 1);
+        const thanksBlend = clamp(state.thanksBlend, 0, 1);
+        const showThanks = thanksBlend > 0.005;
+        if (showThanks) updateThanksLayout(camera.aspect < 1.25 ? 2 : 4);
+        thanksStrokes.visible = showThanks;
+        thanksStrokeMaterial.opacity = 0.74 * smoothstep(0.35, 1, thanksBlend);
+        treeFoliage.visible = thanksBlend < 0.5;
+        mirrorGroup.visible = thanksBlend < 0.5;
+        starGroup.visible = thanksBlend < 0.5;
+
+        const nonTree = clamp(thanksBlend + state.heartBlend + state.scatterBlend + state.nebulaBlend + state.vortexBlend, 0, 1);
         ribbonUniformsList[0].uOpacity.value = 0.56 * (1 - nonTree);
         ribbonUniformsList[1].uOpacity.value = 0.45 * (1 - nonTree);
         ribbonUniformsList[2].uOpacity.value = 0.38 * (1 - nonTree);
@@ -5675,6 +5766,7 @@
         // Morph & Sway the 156 Physical 3D Couture Jewel Ornaments
         for (let j = 0; j < coutureJewels.length; j++) {
           const jw = coutureJewels[j];
+          jw.holder.visible = thanksBlend < 0.5;
           const jTarget = jw.treeSlot.clone();
           if (state.heartBlend > 0.005) jTarget.lerp(jw.heartSlot, state.heartBlend);
           if (state.scatterBlend > 0.005) jTarget.lerp(jw.scatterSlot, state.scatterBlend);
@@ -5694,9 +5786,10 @@
         const lens = CAMERA_LENSES[state.lensIdx] || CAMERA_LENSES[0];
         const portraitBoost = camera.aspect < 0.85 ? 2.4 : 0.0;
 
-        [state.camDistCur, state.camDistVel] = stepSpring(state.camDistCur, state.camDistVel, lens.dist + portraitBoost, 68, 7.6, dt);
-        [state.camYCur, state.camYVel]       = stepSpring(state.camYCur, state.camYVel, lens.camY + state.pitchOffset * 2.3, 62, 7.2, dt);
-        [state.lookYCur, state.lookYVel]     = stepSpring(state.lookYCur, state.lookYVel, lens.lookY, 58, 7.4, dt);
+        const thanksDist = Math.max(13, (thanksColumns === 2 ? 11 : 22.5) / camera.aspect);
+        [state.camDistCur, state.camDistVel] = stepSpring(state.camDistCur, state.camDistVel, lerp(lens.dist + portraitBoost, thanksDist, thanksBlend), 68, 7.6, dt);
+        [state.camYCur, state.camYVel]       = stepSpring(state.camYCur, state.camYVel, lerp(lens.camY + state.pitchOffset * 2.3, 4.25, thanksBlend), 62, 7.2, dt);
+        [state.lookYCur, state.lookYVel]     = stepSpring(state.lookYCur, state.lookYVel, lerp(lens.lookY, 4.25, thanksBlend), 58, 7.4, dt);
         [state.fovSpringOffset, state.fovSpringVel] = stepSpring(state.fovSpringOffset, state.fovSpringVel, 0, 95, 8.2, dt);
 
         const targetFov = clamp(44 + state.fovSpringOffset, 38, 52);
@@ -5748,8 +5841,15 @@
           if (state.scatterBlend > 0.005) targetPos.lerp(m.scatterSlot, state.scatterBlend);
           if (state.nebulaBlend > 0.005) targetPos.lerp(m.nebulaSlot, state.nebulaBlend);
           if (state.vortexBlend > 0.005) targetPos.lerp(m.vortexSlot, state.vortexBlend);
+          if (showThanks) {
+            const [x, y] = thanksSlots[i % thanksSlots.length];
+            // Counter-rotate the lettering so it stays readable while the world orbits.
+            const z = Math.floor(i / thanksSlots.length) * -0.65;
+            thanksTarget.set(x * cosYaw - z * sinYaw, y + 0.23, x * sinYaw + z * cosYaw);
+            targetPos.lerp(thanksTarget, thanksBlend);
+          }
 
-          const attachWeight = (inPartySeat || state.nailongPose === 'stack' || state.scatterBlend > 0.5) ? 0.0 : 1.0;
+          const attachWeight = (inPartySeat || state.nailongPose === 'stack' || state.scatterBlend > 0.5) ? 0.0 : 1.0 - thanksBlend;
           if (attachWeight > 0.01) {
             applyLocalCantilever(targetPos, targetPos.y, attachWeight * (1.0 + 0.06 * Math.hypot(baseSlot.x, baseSlot.z)));
           }
@@ -5794,10 +5894,11 @@
           m.angZ = clamp(m.angZ + m.velZ * dt, -0.68, 0.68);
           m.spinAngle = lerp(m.spinAngle, m.spinTarget, Math.min(1, dt * 6.5));
 
-          m.curScale = lerp(m.curScale, m.baseScale, Math.min(1, dt * 6));
+          const thanksScale = i < thanksSlots.length ? 0.64 : 0.45;
+          m.curScale = lerp(m.curScale, lerp(m.baseScale, thanksScale, thanksBlend), Math.min(1, dt * 6));
           m.rig.root.scale.setScalar(m.curScale);
 
-          const hideThread = state.scatterBlend > 0.4 || state.nailongPose === 'stack' || (inPartySeat && state.gatherBlend > 0.4);
+          const hideThread = thanksBlend > 0.4 || state.scatterBlend > 0.4 || state.nailongPose === 'stack' || (inPartySeat && state.gatherBlend > 0.4);
           m.rig.clasp.visible = !hideThread;
           m.rig.thread.visible = !hideThread;
 
@@ -5814,7 +5915,9 @@
           m.rig.billboard.rotation.set(0, worldBillboardYaw - state.yaw, m.angZ + idleRoll + organicRoll);
 
           const localOutYaw = Math.atan2(m.curPos.x, m.curPos.z) + (inPartySeat && state.gatherBlend > 0.5 ? Math.PI : 0);
-          const frogWorldYaw = localOutYaw + state.yaw + m.spinAngle;
+          const restYaw = localOutYaw + state.yaw;
+          const yawToViewer = worldBillboardYaw - restYaw;
+          const frogWorldYaw = restYaw + Math.atan2(Math.sin(yawToViewer), Math.cos(yawToViewer)) * thanksBlend + m.spinAngle;
           const fx = Math.sin(frogWorldYaw);
           const fz = Math.cos(frogWorldYaw);
 
@@ -5843,6 +5946,7 @@
         }
 
         photoCards.forEach((pc) => {
+          pc.root.visible = thanksBlend < 0.5;
           if (state.focusedPhotoCard === pc) {
             const frontDir = new THREE.Vector3(0, 0, -3.4).applyQuaternion(camera.quaternion).add(camera.position);
             pc.root.position.lerp(frontDir, Math.min(1, dt * 7));
