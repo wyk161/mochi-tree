@@ -3552,6 +3552,54 @@
         return mesh;
       });
 
+      function makeThanksGlintTexture() {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 96;
+        const ctx = canvas.getContext('2d');
+        const light = ctx.createRadialGradient(48, 48, 1, 48, 48, 45);
+        light.addColorStop(0, 'rgba(255, 249, 226, 0.88)');
+        light.addColorStop(0.19, 'rgba(255, 219, 161, 0.28)');
+        light.addColorStop(1, 'rgba(255, 219, 161, 0)');
+        ctx.fillStyle = light;
+        ctx.fillRect(0, 0, 96, 96);
+        ctx.fillStyle = '#fff1ce';
+        ctx.beginPath();
+        ctx.moveTo(48, 7);
+        ctx.quadraticCurveTo(51, 43, 76, 48);
+        ctx.quadraticCurveTo(51, 52, 48, 89);
+        ctx.quadraticCurveTo(45, 52, 20, 48);
+        ctx.quadraticCurveTo(45, 43, 48, 7);
+        ctx.fill();
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.encoding = THREE.sRGBEncoding;
+        return texture;
+      }
+
+      const thanksGlintTexture = makeThanksGlintTexture();
+      // Offset each accent from its letter's center, leaving the strokes open.
+      const thanksAccentSlots = [
+        [0, -1.62, 1.80, 'glint', 0.38], [0, -1.76, -0.76, 'jade', 0.88],
+        [0, 0.94, -1.74, 'pearl', 0.68],
+        [1, -0.97, 1.84, 'pearl', 0.78], [1, 0.57, 1.75, 'gold', 1.05],
+        [1, 1.69, -1.30, 'glint', 0.30],
+        [2, -1.68, 0.61, 'jade', 0.92], [2, -0.17, -1.75, 'gold', 1.16],
+        [2, 1.26, 1.83, 'glint', 0.45],
+        [3, -1.46, 1.70, 'pearl', 0.68], [3, 1.71, 0.81, 'gold', 0.86],
+        [3, 1.66, -1.54, 'glint', 0.34]
+      ];
+      const thanksAccents = thanksAccentSlots.map(([letter, x, y, kind, size], index) => {
+        const glint = kind === 'glint';
+        const paletteIndex = { gold: 1, jade: 2, pearl: 5 }[kind];
+        const ornament = glint
+          ? new THREE.Sprite(new THREE.SpriteMaterial({
+            map: thanksGlintTexture, transparent: true, opacity: 0, depthWrite: false, toneMapped: false
+          }))
+          : new THREE.Mesh(kind === 'pearl' ? jewelSphereGeo : jewelDiamondGeo, jewelMaterials[paletteIndex]);
+        ornament.renderOrder = 1;
+        thanksStage.add(ornament);
+        return { ornament, letter, x, y, size, glint, phase: index * 2.39996 };
+      });
+
       const thanksCrowdGeometry = new THREE.PlaneGeometry(0.76, 0.78);
       const thanksCrowdMaterial = new THREE.ShaderMaterial({
         transparent: true,
@@ -3630,6 +3678,12 @@
             });
           });
         });
+
+        for (const accent of thanksAccents) {
+          const center = thanksLetters[accent.letter].position;
+          const inset = columns === 2 ? 0.91 : 1;
+          accent.ornament.position.set(center.x + accent.x * inset, center.y + accent.y, -0.34);
+        }
 
         const reserved = new Set();
         for (let i = 0; i < originalCount; i++) {
@@ -5663,6 +5717,20 @@
         thanksStage.visible = showThanks;
         const thanksReveal = smoothstep(0.26, 1, thanksBlend);
         thanksLetters.forEach((letter) => { letter.material.opacity = 0.43 * thanksReveal; });
+        if (showThanks) {
+          const accentReveal = smoothstep(0.5, 1, thanksBlend);
+          for (const { ornament, size, phase, glint, letter, y } of thanksAccents) {
+            const wave = Math.sin(elapsed * 1.35 + phase);
+            if (glint) {
+              ornament.material.opacity = accentReveal * (0.55 + 0.20 * wave);
+              ornament.scale.setScalar(size * (1 + 0.12 * wave));
+            } else {
+              ornament.position.y = thanksLetters[letter].position.y + y + 0.055 * wave;
+              ornament.scale.setScalar(size * accentReveal);
+              ornament.rotation.set(phase * 0.34, elapsed * 0.55 + phase, phase * 0.21);
+            }
+          }
+        }
         thanksCrowdMaterial.uniforms.uReveal.value = thanksReveal;
         thanksCrowdMaterial.uniforms.uTime.value = elapsed;
         snowMat.opacity = lerp(0.75, 0.23, thanksBlend);
